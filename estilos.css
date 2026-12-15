@@ -1,0 +1,188 @@
+/* Adaptar automáticamente el visor al modo claro u oscuro. */
+:root {
+    color-scheme: light dark;
+}
+
+/* Configuración general de la página. */
+body {
+    font: 15px system-ui, sans-serif;
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 18px;
+    line-height: 1.5;
+}
+
+/* Títulos y párrafos. */
+h1 {
+    margin-bottom: 4px;
+}
+
+h2 {
+    font-size: 19px;
+    margin-top: 26px;
+}
+
+p {
+    margin: 8px 0;
+}
+
+/* Etiquetas y menús desplegables. */
+label {
+    display: block;
+    margin-top: 14px;
+}
+
+select {
+    max-width: 100%;
+    width: 100%;
+    padding: 8px;
+    font: inherit;
+    border-radius: 5px;
+}
+
+/* Textos secundarios y enlaces. */
+small,
+.muted {
+    opacity: .75;
+}
+
+a {
+    color: inherit;
+}
+
+/* Tabla de estadísticas del alineamiento. */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 12px 0;
+}
+
+th,
+td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #8885;
+}
+
+th {
+    width: 42%;
+}
+
+/* Visualización de secuencias y alineamientos.
+   La fuente monoespaciada mantiene las posiciones alineadas. */
+pre {
+    white-space: pre;
+    overflow-x: auto;
+    font-family: monospace;
+    border: 1px solid #8886;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 13px;
+}
+
+/* Barra que representa la longitud total del fragmento. */
+.track {
+    height: 18px;
+    position: relative;
+    border-radius: 4px;
+    background: #8883;
+    margin: 6px 0 12px;
+}
+
+/* Región del fragmento alineada por DIAMOND. */
+.hit {
+    position: absolute;
+    height: 100%;
+    background: #267dba;
+    border-radius: 3px;
+}
+
+/* Notas sobre la interpretación de los resultados. */
+.note {
+    padding: 10px 12px;
+    border-left: 3px solid #888;
+    background: #8881;
+}
+
+/* Botones de navegación entre fragmentos. */
+button {
+    font: inherit;
+    margin: 10px 6px 0 0;
+    padding: 5px 12px;
+}
+
+
+/* ============================================================
+   DIFERENCIAS ENTRE NUCLEÓTIDOS
+   ============================================================ */
+
+/* Transiciones: A ↔ G y C ↔ T. */
+.transition {
+    background-color: #fecaca;
+    color: #991b1b;
+    font-weight: bold;
+}
+
+/* Transversiones: cambios entre purinas y pirimidinas. */
+.transversion {
+    background-color: #991b1b;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Huecos en la proyección de los codones. */
+.gap {
+    background-color: #fde68a;
+    color: #92400e;
+    font-weight: bold;
+}
+
+/* Nucleótidos ambiguos, como N, R o Y. */
+.ambiguous {
+    background-color: #e5e7eb;
+    color: #555555;
+}
+
+
+/* ============================================================
+   REGIÓN ALINEADA DENTRO DEL FRAGMENTO COMPLETO
+   ============================================================ */
+
+/* Subrayar la región alineada en color azul. */
+.hit-region {
+    text-decoration: underline;
+    text-decoration-color: #2563eb;
+    text-underline-offset: 3px;
+}
+
+/* Resaltar la posición inicial del alineamiento. */
+.hit-start {
+    color: #2563eb;
+    font-weight: bold;
+    text-decoration: underline double #2563eb;
+    background-color: #dbeafe;
+}
+
+
+/* ============================================================
+   ALINEAMIENTO DE AMINOÁCIDOS
+   ============================================================ */
+
+/* Aminoácidos diferentes entre consulta y referencia. */
+.aa-diff {
+    background-color: #fecaca;
+    color: #991b1b;
+    font-weight: bold;
+}
+
+/* Posiciones con huecos en el alineamiento proteico. */
+.aa-gap {
+    background-color: #fde68a;
+    color: #92400e;
+    font-weight: bold;
+}
+
+/* Aminoácidos idénticos: conservar el color normal. */
+.aa-match {
+    color: inherit;
+}

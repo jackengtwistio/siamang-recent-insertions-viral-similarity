@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>Siamang · Inserciones genómicas de posible origen viral</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <h1>Siamang · Inserciones genómicas de posible origen viral</h1>
+
+    <p class="muted">
+        Resultados de los alineamientos BLASTX obtenidos previamente.
+        No se han realizado nuevos alineamientos.
+    </p>
+
+    <p id="summary"></p>
+
+    <label for="protein">Proteína de referencia</label>
+    <select id="protein"></select>
+
+    <p id="title"></p>
+    <p id="links"></p>
+    <p id="groupCount" class="muted"></p>
+
+    <label for="fragment">Inserción candidata del siamang</label>
+    <select id="fragment"></select>
+
+    <button id="prev">← Anterior</button>
+    <button id="next">Siguiente →</button>
+
+    <section id="detail" hidden>
+
+        <h2>Estadísticas del alineamiento proteico original de DIAMOND</h2>
+
+        <table>
+            <tbody id="stats"></tbody>
+        </table>
+
+        <h2>Alineamiento proteico de DIAMOND</h2>
+
+        <pre id="proteinAlignment"></pre>
+
+        <p>
+            <span class="transition">Transición</span> ·
+            <span class="transversion">Transversión</span> ·
+            <span class="gap">Hueco</span>
+        </p>
+
+        <h2>Secuencia de ADN del siamang</h2>
+
+        <p id="queryLabel"></p>
+
+        <div class="track" id="track">
+            <div class="hit" id="queryBar"></div>
+        </div>
+
+        <p id="queryNote" class="muted"></p>
+
+        <pre id="querySeq"></pre>
+
+        <details>
+            <summary>
+                Secuencia completa de la inserción candidata
+                (orientación original)
+            </summary>
+
+            <pre id="fullSeq"></pre>
+        </details>
+
+        <h2>Secuencia codificante de referencia (CDS)</h2>
+
+        <p id="refLabel"></p>
+
+        <pre id="refSeq"></pre>
+
+        <p class="note">
+            Las comparaciones de ADN se obtienen mediante la proyección
+            de los codones correspondientes a los alineamientos proteicos
+            originales de DIAMOND. No constituyen alineamientos
+            independientes de nucleótidos.
+
+            Una coincidencia con una proteína de la base de datos viral
+            no demuestra que la secuencia tenga un origen viral.
+        </p>
+
+    </section>
+
+    <script src="datos.js"></script>
+    <script src="visualizador.js"></script>
+
+</body>
+
+</html>
